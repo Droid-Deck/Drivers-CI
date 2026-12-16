@@ -12,16 +12,8 @@ DroidDeck lists these under Components → GPU drivers → Manual, or import a d
 
 ## Auto picks
 
-`auto-drivers.json` tells DroidDeck's Auto mode which driver pair to use on each GPU. DroidDeck reads it from
-`main` whenever it checks for driver releases, so editing it changes Auto for everyone without an app release.
-If the file is missing or doesn't parse, the app uses its built-in table, which is DD-Turnip on every Adreno.
+Auto in DroidDeck always uses the newest DD-Turnip on Adreno; every other pair is a manual choice.
 
-- The first rule that matches the GPU wins. A rule matches `families` (`A6XX`, `A7XX`, `A7XX_LOW`, `A8XX`,
-  `ADRENO_UNKNOWN`) and optionally `models` (exact Adreno numbers), `oneUi8Gen2`, `minSdk`, and
-  `blobMin`/`blobMax` (the Qualcomm system driver version, e.g. `676` from `512.676.0`; a rule with a blob
-  range never matches when the app can't read it).
-- `prefer` lists pair keys in order: `dd-turnip` (newest DD-Turnip), `banner`, `banner-a8xx`,
-  `banner-8g2-oneui`, `banner-710-720-test`, `wn-b`, `wn-p`. Auto takes the first one that's published as a
-  complete pair and hasn't failed on that device. DD-Turnip is never rolled back or skipped, so on Adreno it is
-  the only pick; another pair is a manual choice.
-- Only pair keys go here. Download URLs and checksums always come from the GitHub releases.
+`auto-drivers.json` is read only by DroidDeck builds from before that change, which take the first pair in a
+matching rule's `prefer` list. It lists only `dd-turnip` so those builds don't fall back to another pair. Keep
+it until no supported build reads it: a missing file sends them back to their built-in table, which has fallbacks.
