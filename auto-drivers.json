@@ -1,13 +1,6 @@
 {
   "schemaVersion": 1,
   "rules": [
-    { "families": ["A8XX"], "models": [840], "prefer": ["dd-turnip", "wn-b"] },
-    { "families": ["A8XX"], "prefer": ["dd-turnip", "wn-b"] },
-    { "families": ["A7XX_LOW"], "prefer": ["dd-turnip", "banner-710-720-test"] },
-    { "families": ["A7XX"], "oneUi8Gen2": true, "prefer": ["dd-turnip", "banner-8g2-oneui"] },
-    { "families": ["A7XX"], "prefer": ["dd-turnip", "banner"] },
-    { "families": ["A6XX"], "prefer": ["dd-turnip", "banner"] },
-    { "families": ["ADRENO_UNKNOWN"], "minSdk": 36, "prefer": ["wn-b"] },
-    { "families": ["ADRENO_UNKNOWN"], "prefer": ["banner"] }
+    { "families": ["A8XX", "A7XX_LOW", "A7XX", "A6XX", "ADRENO_UNKNOWN"], "prefer": ["dd-turnip"] }
   ]
 }
